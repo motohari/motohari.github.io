@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getTranslations, languages } from '../../../i18n/utils.js';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  title={t.links.pageTitle}
+  description={t.links.description}
+  lang={lang}
+  pageCss="/css/links.css"
+>
+  <!-- <h1>{t.about.heading}</h1> -->
+</BaseLayout>

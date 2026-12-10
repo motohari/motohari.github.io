@@ -9,7 +9,7 @@ const currentLangLabel = lang === 'ja' ? '日本語' : 'English';
 ---
 
 <div id="message" class="message" role="alert" data-404={t.errors.notFound} hidden>
-  メッセージ
+  message
 </div>
 
 <input type="checkbox" id="lang-toggle">
@@ -48,5 +48,7 @@ const currentLangLabel = lang === 'ja' ? '日本語' : 'English';
 <nav class="menu">
   <ul>
     <li><a onclick={`siteTransition.leave('/${lang}/')`}>{t.nav.home}</a></li>
+    <li><a onclick={`siteTransition.leave('/${lang}/about/')`}>{t.nav.about}</a></li>
+    <li><a onclick={`siteTransition.leave('/${lang}/links/')`}>{t.nav.links}</a></li>
   </ul>
 </nav>

@@ -78,51 +78,42 @@ body {
     text-align: left;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
 }
 h1 {
-    font-size: clamp(1rem, 8vw, 8rem);
-    font-family: "Hina Mincho", serif;
-    font-weight: lighter;
-}
-h2 {
-    font-size: clamp(0.8rem, 5vw, 4rem);
-    font-family: "Hina Mincho", serif;
-    font-weight: lighter;
-}
-p {
-    font-size: clamp(0.1rem, 2.5vw, 2rem);
+    font-size: clamp(1.5rem, 10vw, 8rem);
     font-family: "Hina Mincho", serif;
     font-weight: lighter;
 }
 .social-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: clamp(1rem, 2vw, 2rem);
     margin-top: 1.25rem;
 }
 .social-links a {
+    cursor: pointer;
     display: grid;
     width: clamp(2.5rem, 6vw, 4rem);
     aspect-ratio: 1;
     place-items: center;
     border: 1px solid rgb(255 255 255 / 70%);
-    border-radius: 50%;
+    border-radius: 25%;
     background-color: rgb(0 0 0 / 25%);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: border-radius 0.2s ease, background-color 0.2s ease;
 }
 .social-links a:hover,
 .social-links a:focus-visible {
-    transform: translateY(-0.2rem);
-    background-color: rgb(255 255 255 / 20%);
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
 }
 .social-links img {
     width: 55%;
     height: 55%;
     user-select: none;
 }
-h1, h2, p {
+h1 {
     text-shadow: 0 0 8px black;
 }
 

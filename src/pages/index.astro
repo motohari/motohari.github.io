@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>もとはりのお部屋</title>
+  <title>Motohari's Room</title>
 
   <meta http-equiv="refresh" content="0;url=/ja/" />
 
@@ -13,10 +13,10 @@
     // 前回選択して保存された言語を取得
     const savedLang = localStorage.getItem('preferredLang');
 
-    if (savedLang === 'en') {
-      window.location.replace('/en/');
-    } else {
+    if (savedLang === 'ja') {
       window.location.replace('/ja/');
+    } else {
+      window.location.replace('/en/');
     }
   </script>
 </head>
