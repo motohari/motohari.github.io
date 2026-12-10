@@ -9,6 +9,8 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const t = getTranslations(lang);
 
+const contactEmail = 'motohari470@proton.me';
+
 type GroupLink = { name: string; href: string };
 type RecentItem = { title: string; body: string };
 
@@ -72,6 +74,27 @@ const categories = [
       <p class="profile-description">{t.about.profile.description}</p>
     </section>
 
+    <section class="contact-card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">{t.about.contact.heading}</h2>
+      {contactEmail ? (
+        <div class="contact-copy-container">
+          <button
+            class="group-link contact-copy"
+            type="button"
+            data-email={contactEmail}
+            data-copy-success={t.about.contact.copied}
+            data-copy-failure={t.about.contact.copyFailed}
+          >
+            <span>{contactEmail}</span>
+            <span class="contact-copy-action">{t.about.contact.copyLabel}</span>
+          </button>
+          <p class="contact-copy-status" aria-live="polite"></p>
+        </div>
+      ) : (
+        <p class="contact-empty">{t.about.contact.empty}</p>
+      )}
+    </section>
+
     <section class="interests" aria-label={t.about.interestsLabel}>
       {categories.map(({ key, software }) => (
         <article class="interest-card">
@@ -119,3 +142,23 @@ const categories = [
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll('.contact-copy').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const email = button.getAttribute('data-email');
+      const status = button.parentElement?.querySelector('.contact-copy-status');
+      if (!email || !status) {
+        console.error('Contact copy button is missing its email or status element.');
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(email);
+        status.textContent = button.getAttribute('data-copy-success') ?? '';
+      } catch {
+        status.textContent = button.getAttribute('data-copy-failure') ?? '';
+      }
+    });
+  });
+</script>

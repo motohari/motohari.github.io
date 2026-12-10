@@ -8,6 +8,81 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const t = getTranslations(lang);
+
+type PersonLink = { label: string; href: string };
+type Person = { name: string; links: PersonLink[] };
+
+const friends: Person[] = [
+  {
+    name: 'まわりお (Mawario)',
+    links: [
+      { label: 'Website', href: 'https://mawario.netlify.app/' },
+      { label: 'itch.io', href: 'https://mawario.itch.io/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@mawario' },
+      { label: 'GitHub (Main)', href: 'https://github.com/mawario103'},
+      { label: 'GitHub (Sub)', href: 'https://github.com/mawastk'},
+      { label: 'ibisPaint', href: 'https://ibispaint.com/artist4/2723504207209557/'},
+    ],
+  },
+  {
+    name: 'くまふじ (Kumafuji)',
+    links: [
+      { label: 'Website', href: 'https://kumafuji1202.github.io/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@Kumafuji1202' },
+      { label: 'GitHub', href: 'https://github.com/kumafuji1202' },
+      { label: 'Scratch', href: 'https://scratch.mit.edu/users/kumafuji1202/' },
+    ],
+  },
+  {
+    name: 'カナレ (Canele)',
+    links: [
+      { label: 'Website', href: 'https://kasasagi.net/' },
+      { label: 'YouTube', href: 'https://youtube.com/@1ce_f' },
+      { label: 'X (Main)', href: 'https://x.com/1ce_f' },
+      { label: 'X (Sub)', href: 'https://x.com/Amgs_3' },
+    ],
+  },
+  {
+    name: 'つきくん (Tsukikun)',
+    links: [
+      { label: 'YouTube', href: 'https://www.youtube.com/@tsukikun7' },
+    ],
+  },
+  {
+    name: 'Qwert',
+    links: [
+      { label: 'Website', href: 'https://qwertrs.netlify.app/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@qwertRS' },
+      { label: 'Scratch', href: 'https://scratch.mit.edu/users/qwert-hptgbdesu/' },
+    ],
+  },
+  {
+    name: 'よなすぱ (Yonasupa)',
+    links: [
+      { label: 'YouTube', href: 'https://www.youtube.com/@yonasupa' },
+      { label: 'X', href: 'https://x.com/YONASUPA' },
+    ],
+  },
+];
+
+function getIconSlug(link: PersonLink) {
+  const value = `${link.label} ${link.href}`.toLowerCase();
+
+  if (value.includes('youtube') || value.includes('youtu.be')) return 'youtube';
+  if (link.label.trim().toLowerCase() === 'x' || value.includes('twitter') || value.includes('x.com')) return 'x';
+  if (value.includes('github')) return 'github';
+  if (value.includes('discord')) return 'discord';
+  if (value.includes('instagram')) return 'instagram';
+  if (value.includes('tiktok')) return 'tiktok';
+  if (value.includes('twitch')) return 'twitch';
+  if (value.includes('facebook')) return 'facebook';
+  if (value.includes('threads')) return 'threads';
+  if (value.includes('bluesky') || value.includes('bsky')) return 'bluesky';
+  if (value.includes('mastodon')) return 'mastodon';
+  if (value.includes('scratch')) return 'scratch';
+  if (value.includes('steam')) return 'steam';
+  return null;
+}
 ---
 
 <BaseLayout
@@ -16,5 +91,56 @@ const t = getTranslations(lang);
   lang={lang}
   pageCss="/css/links.css"
 >
-  <!-- <h1>{t.about.heading}</h1> -->
+  <main class="links-page">
+    <header class="links-heading">
+      <h1>{t.links.heading}</h1>
+    </header>
+
+    {friends.length > 0 ? (
+      <ul class="people-list">
+        {friends.map(({ name, links }) => (
+          <li>
+            <article class="person-card">
+              <h2>
+                {name}
+                {lang === 'ja' && <span class="person-honorific">さん</span>}
+              </h2>
+              {links.length > 0 ? (
+                <ul class="person-link-list">
+                  {links.map((link) => {
+                    const iconSlug = getIconSlug(link);
+                    return (
+                      <li>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          {iconSlug ? (
+                            <img
+                              class="person-link-icon"
+                              src={`https://cdn.simpleicons.org/${iconSlug}/ffffff`}
+                              alt=""
+                              loading="lazy"
+                            />
+                          ) : (
+                            <svg class="person-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                              <path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                          )}
+                          <span class="person-link-label">{link.label}</span>
+                          <span class="person-link-arrow" aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p class="person-links-empty">{t.links.noLinks}</p>
+              )}
+            </article>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="people-empty">{t.links.empty}</p>
+    )}
+  </main>
 </BaseLayout>

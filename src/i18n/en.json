@@ -14,6 +14,13 @@
     "pageTitle": "Motohari's Room | About",
     "description": "A little about Motohari and interests in development, video, and music.",
     "interestsLabel": "Areas of interest",
+    "contact": {
+      "heading": "Contact",
+      "empty": "No email address has been added yet.",
+      "copyLabel": "Copy",
+      "copied": "Email address copied.",
+      "copyFailed": "Could not copy the email address. Check your browser permissions."
+    },
     "trademarkNotice": "Company names, product names, logos, etc. listed here are trademarks or registered trademarks of their respective companies.",
     "groups": {
       "heading": "Groups & Affiliations",
@@ -56,7 +63,11 @@
     }
   },
   "links": {
-    "pageTitle": "Motohari's Room | Related Links"
+    "pageTitle": "Motohari's Room | Related Links",
+    "description": "Websites and social links from Motohari's friends and acquaintances.",
+    "heading": "Friends & Acquaintances",
+    "empty": "No people have been added yet.",
+    "noLinks": "No links yet."
   },
   "errors": {
     "notFound": "404 Not Found<br>The page could not be found, so you have been redirected to the main page."

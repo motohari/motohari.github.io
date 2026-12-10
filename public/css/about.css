@@ -72,6 +72,7 @@ body {
 }
 
 .profile-card,
+.contact-card,
 .interest-card,
 .trademark-notice,
 .groups-card,
@@ -128,6 +129,42 @@ body {
 
 .profile-description {
     line-height: 1.8;
+}
+
+.contact-card {
+    margin-top: 1rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.contact-card h2 {
+    margin-bottom: 0.75rem;
+    font-family: "Hina Mincho", serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.contact-copy {
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.contact-copy-action {
+    color: rgb(255 255 255 / 72%);
+    white-space: nowrap;
+}
+
+.contact-copy-status {
+    min-height: 1.5em;
+    margin-top: 0.5rem;
+    color: rgb(255 255 255 / 78%);
+    font-size: 0.9rem;
+}
+
+.contact-empty {
+    color: rgb(255 255 255 / 78%);
+    line-height: 1.7;
 }
 
 .interests {
