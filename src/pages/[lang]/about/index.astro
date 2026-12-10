@@ -8,6 +8,42 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const t = getTranslations(lang);
+
+type GroupLink = { name: string; href: string };
+type RecentItem = { title: string; body: string };
+
+const groupLinks: GroupLink[] = [
+  { name: 'QuadCoLab', href: 'https://komugi.xyz/' }
+];
+
+const categories = [
+  {
+    key: 'development',
+    software: [
+      { name: 'HTML/CSS' },
+      { name: 'JavaScript' },
+      { name: 'Python' },
+      { name: 'C++' },
+      { name: 'C# (Unity)' },
+    ],
+  },
+  {
+    key: 'video',
+    software: [
+      { name: 'DaVinci Resolve', icon: '/images/Icons/davinci.png' },
+      { name: 'Fusion Studio', icon: '/images/Icons/fusion.png' },
+      { name: 'Blender', icon: '/images/Icons/blender.png' },
+      { name: 'AviUtl' },
+    ],
+  },
+  {
+    key: 'music',
+    software: [
+      { name: 'FL Studio', icon: '/images/Icons/fl.png' },
+      { name: 'Cubase' },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -15,7 +51,71 @@ const t = getTranslations(lang);
   description={t.about.description}
   lang={lang}
   pageCss="/css/about.css"
+  pageJs="/js/mainpage.js"
 >
+  <main class="about-page">
+    <section class="profile-card" aria-labelledby="profile-name">
+      <div class="profile-heading">
+        <p class="eyebrow">{t.about.profile.eyebrow}</p>
+        <h1 id="profile-name">{t.about.profile.name}</h1>
+      </div>
+      <dl class="profile-details">
+        <div>
+          <dt>{t.about.profile.genderLabel}</dt>
+          <dd>{t.about.profile.gender}</dd>
+        </div>
+        <div>
+          <dt>{t.about.profile.ageLabel}</dt>
+          <dd>{t.about.profile.age}</dd>
+        </div>
+      </dl>
+      <p class="profile-description">{t.about.profile.description}</p>
+    </section>
 
-  <p>{t.about.intro}</p>
+    <section class="interests" aria-label={t.about.interestsLabel}>
+      {categories.map(({ key, software }) => (
+        <article class="interest-card">
+          <h2>{t.about.categories[key].title}</h2>
+          <p class="interest-description">{t.about.categories[key].description}</p>
+          <ul class="software-list" aria-label={t.about.categories[key].softwareLabel}>
+            {software.map(({ name, icon }) => (
+              <li class="software-item">
+                {icon && <img class="software-icon" src={icon} alt="" loading="lazy" />}
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+    <aside class="trademark-notice">{t.about.trademarkNotice}</aside>
+    <section class="groups-card" aria-labelledby="groups-heading">
+      <h2 id="groups-heading">{t.about.groups.heading}</h2>
+      {groupLinks.length > 0 ? (
+        <ul class="group-link-list">
+          {groupLinks.map(({ name, href }) => (
+            <li>
+              <a class="group-link" href={href} target="_blank" rel="noopener noreferrer">
+                <span>{name}</span>
+                <span class="group-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="group-links-empty">{t.about.groups.empty}</p>
+      )}
+    </section>
+    <section class="recent-card" aria-labelledby="recent-heading">
+      <h2 id="recent-heading">{t.about.recentlyInto.heading}</h2>
+      <div class="recent-list">
+        {t.about.recentlyInto.items.map((item: RecentItem) => (
+          <article class="recent-item">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
 </BaseLayout>

@@ -12,7 +12,48 @@
   },
   "about": {
     "pageTitle": "Motohari's Room | About",
-    "intro": "Hi, I'm Motohari.<br>I'm a middle school student whose hobbies include video production, programming, and music production.<br>Video: BMD DaVinci Resolve, BMD Fusion Studio, Blender, AviUtl (Original/2) <br> Programming Languages (I'm Learning): HTML/CSS/JS, Python, C++, C# (Unity) <br> Music Production: FL Studio, Cubase"
+    "description": "A little about Motohari and interests in development, video, and music.",
+    "interestsLabel": "Areas of interest",
+    "trademarkNotice": "Company names, product names, logos, etc. listed here are trademarks or registered trademarks of their respective companies.",
+    "groups": {
+      "heading": "Groups & Affiliations",
+      "empty": "There are no group links listed yet."
+    },
+    "recentlyInto": {
+      "heading": "What I'm into lately",
+      "items": [
+        {
+          "title": "Local LLMs and AI",
+          "body": "I’ve been experimenting with local LLMs on my M3 MacBook Air with 24 GB of RAM.\nI use tools like OpenCode, Codex, and Goose, and the models I use most often are Gemma 4 and Qwen 3.8.\nHonestly, large dense models generate text painfully slowly, but I’m surprised by how well they run with 24 GB of RAM.\n(That’s unified memory for you.)\nAI these days is fun to talk to, so I can see it coming in handy when I don’t have anyone else to talk to.\nI also can’t wait for Gemma 5.\n\nLast updated: December 10, 2026"
+        }
+      ]
+    },
+    "profile": {
+      "eyebrow": "About me",
+      "name": "Motohari",
+      "genderLabel": "Gender",
+      "gender": "Male",
+      "ageLabel": "Age",
+      "age": "14",
+      "description": "I'm a middle school student who enjoys creating things, especially through video production, programming, and music production."
+    },
+    "categories": {
+      "development": {
+        "title": "Development",
+        "description": "I'm studying web development and programming.",
+        "softwareLabel": "Languages and tools for development"
+      },
+      "video": {
+        "title": "Video",
+        "description": "I enjoy video editing, compositing, and 3D creation.",
+        "softwareLabel": "Software for video production"
+      },
+      "music": {
+        "title": "Music",
+        "description": "I create music using digital audio workstations.",
+        "softwareLabel": "Software for music production"
+      }
+    }
   },
   "links": {
     "pageTitle": "Motohari's Room | Related Links"

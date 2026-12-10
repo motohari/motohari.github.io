@@ -1,0 +1,318 @@
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    background-color: rgb(25, 25, 25);
+}
+
+.background-slideshow {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    background-color: rgb(25, 25, 25);
+}
+
+.background-slideshow::after {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgb(0 0 0 / 18%) 25%, rgb(0 0 0 / 72%) 100%);
+}
+
+.background-slide {
+    position: absolute;
+    inset: -5%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.background-slide.is-active,
+.background-slide.is-visible {
+    z-index: 2;
+    opacity: 1;
+    animation: background-drift 20s linear forwards;
+}
+
+.background-slide.is-visible {
+    z-index: 1;
+}
+
+.background-slide.is-fading-out {
+    opacity: 0;
+}
+
+@keyframes background-drift {
+    from { transform: translateX(-4%); }
+    to { transform: translateX(4%); }
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    max-width: none;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem clamp(1rem, 4vw, 3rem) 3rem;
+    text-align: left;
+}
+
+.about-page {
+    width: min(100%, 70rem);
+    margin-inline: auto;
+}
+
+.profile-card,
+.interest-card,
+.trademark-notice,
+.groups-card,
+.recent-card {
+    border: 1px solid rgb(255 255 255 / 70%);
+    background: rgb(0 0 0 / 38%);
+    box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 28%);
+    backdrop-filter: blur(8px);
+}
+
+.profile-card {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 1.25rem 2rem;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.profile-heading {
+    grid-column: 1 / -1;
+}
+
+.eyebrow {
+    margin-bottom: 0.35rem;
+    color: rgb(255 255 255 / 72%);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.profile-card h1 {
+    font-family: "Hina Mincho", serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-shadow: 0 0 8px black;
+}
+
+.profile-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+}
+
+.profile-details dt {
+    color: rgb(255 255 255 / 68%);
+    font-size: 0.85rem;
+}
+
+.profile-details dd {
+    margin-top: 0.2rem;
+    font-size: 1.1rem;
+}
+
+.profile-description {
+    line-height: 1.8;
+}
+
+.interests {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.interest-card {
+    min-height: 23rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.interest-card h2 {
+    margin-bottom: 0.75rem;
+    font-family: "Hina Mincho", serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.interest-description {
+    min-height: 3.5rem;
+    color: rgb(255 255 255 / 82%);
+    line-height: 1.7;
+}
+
+.software-list {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    list-style: none;
+}
+
+.software-item {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.software-icon {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    object-fit: contain;
+}
+
+.trademark-notice {
+    margin-top: 1rem;
+    padding: 1rem 1.5rem;
+    color: rgb(255 255 255 / 82%);
+    line-height: 1.7;
+    text-align: center;
+}
+
+.groups-card {
+    margin-top: 1rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.groups-card h2 {
+    margin-bottom: 1rem;
+    font-family: "Hina Mincho", serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.group-link-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+    list-style: none;
+}
+
+.group-link {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgb(255 255 255 / 55%);
+    background: rgb(0 0 0 / 24%);
+    color: white;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.group-link:hover,
+.group-link:focus-visible {
+    transform: translateY(-2px);
+    border-color: white;
+    background: rgb(255 255 255 / 14%);
+}
+
+.group-link:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.group-link:active {
+    transform: translateY(0);
+}
+
+.group-link-arrow {
+    color: rgb(255 255 255 / 72%);
+    transition: transform 180ms ease;
+}
+
+.group-link:hover .group-link-arrow,
+.group-link:focus-visible .group-link-arrow {
+    transform: translate(2px, -2px);
+}
+
+.group-links-empty {
+    color: rgb(255 255 255 / 78%);
+    line-height: 1.7;
+}
+
+.recent-card {
+    margin-top: 1rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.recent-card h2 {
+    margin-bottom: 1rem;
+    font-family: "Hina Mincho", serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.recent-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.recent-item h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem;
+}
+
+.recent-item p {
+    color: rgb(255 255 255 / 82%);
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+    .content {
+        align-items: flex-start;
+        padding-top: 5.5rem;
+    }
+
+    .profile-card {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .profile-heading {
+        grid-column: auto;
+    }
+
+    .interests {
+        grid-template-columns: 1fr;
+    }
+
+    .interest-card {
+        min-height: 0;
+    }
+
+    .interest-description {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .background-slide {
+        animation: none !important;
+        transform: none;
+    }
+
+    .group-link,
+    .group-link-arrow {
+        transition: none;
+    }
+}

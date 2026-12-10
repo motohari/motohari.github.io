@@ -12,7 +12,48 @@
   },
   "about": {
     "pageTitle": "もとはりのお部屋 | 自己紹介",
-    "intro": "もとはりと申します。<br>映像制作、プログラミング、音楽制作などが趣味の中学生です。<br>映　　像：BMD DaVinci Resolve, BMD Fusion Studio, Blender, AviUtl(初代/2)<br>主に扱う言語(勉強中)：HTML/CSS/JS, Python, C++, C#(Unity)<br>音楽制作：FL Studio, Cubase"
+    "description": "もとはりのプロフィールと、開発・映像・音楽の活動を紹介します。",
+    "interestsLabel": "興味のある分野",
+    "trademarkNotice": "※記載されている会社名、製品名、ロゴ等は、各社の商標または登録商標です。",
+    "groups": {
+      "heading": "所属グループ等",
+      "empty": "現在、掲載中のグループはありません。"
+    },
+    "recentlyInto": {
+      "heading": "最近ハマってること",
+      "items": [
+        {
+          "title": "ローカルLLMとAI",
+          "body": "24GB RAMのM3 Macbook AirでローカルLLMを動かしたりして遊んでいます。\nOpenCodeとかCodexとかGooseとか使ってて、よく使うモデルはGemma 4、Qwen 3.8とか。\nぶっちゃけ大きめのパラメーター数のDenseモデルは生成速度が終わっていますが、24GBでも意外と動いてることに驚きです。\n(さすがユニファイドメモリ)\n最近のAIはノリがいいので友達がいなくなった時に重宝しそうです。\nあとGemma 5早くきて欲しいです。\n\n最終更新 : 2026年 12月10日"
+        }
+      ]
+    },
+    "profile": {
+      "eyebrow": "自己紹介",
+      "name": "もとはり",
+      "genderLabel": "性別",
+      "gender": "男性",
+      "ageLabel": "年齢",
+      "age": "14",
+      "description": "映像制作、プログラミング、音楽制作とか、色々作るのが趣味の中学生です。"
+    },
+    "categories": {
+      "development": {
+        "title": "開発",
+        "description": "Webや、プログラミングを勉強しています。",
+        "softwareLabel": "開発で使う言語・ソフト"
+      },
+      "video": {
+        "title": "映像",
+        "description": "動画編集や合成、3D制作を楽しんでいます。",
+        "softwareLabel": "映像制作で使うソフト"
+      },
+      "music": {
+        "title": "音楽",
+        "description": "DAWを使った音楽制作に取り組んでいます。",
+        "softwareLabel": "音楽制作で使うソフト"
+      }
+    }
   },
   "links": {
     "pageTitle": "もとはりのお部屋 | 関連リンク"
