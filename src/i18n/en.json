@@ -31,7 +31,7 @@
       "items": [
         {
           "title": "Local LLMs and AI",
-          "body": "I’ve been experimenting with local LLMs on my M3 MacBook Air with 24 GB of RAM.\nI use tools like OpenCode, Codex, and Goose, and the models I use most often are Gemma 4 and Qwen 3.8.\nHonestly, large dense models generate text painfully slowly, but I’m surprised by how well they run with 24 GB of RAM.\n(That’s unified memory for you.)\nAI these days is fun to talk to, so I can see it coming in handy when I don’t have anyone else to talk to.\nI also can’t wait for Gemma 5.\n\nLast updated: December 10, 2026"
+          "body": "I’ve been experimenting with local LLMs on my M3 MacBook Air with 24 GB of RAM.\nI use tools like OpenCode, Codex, and Goose, and the models I use most often are Gemma 4 and Qwen 3.5.\nHonestly, large dense models generate text painfully slowly, but I’m surprised by how well they run with 24 GB of RAM.\n(That’s unified memory for you.)\nAI these days is fun to talk to, so I can see it coming in handy when I don’t have anyone else to talk to.\nI also can’t wait for Gemma 5.\n\nLast updated: December 24, 2026"
         }
       ]
     },
