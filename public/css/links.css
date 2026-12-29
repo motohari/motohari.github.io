@@ -45,6 +45,42 @@
     padding: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
+.links-section-heading {
+    margin: 0 0 1rem;
+    font-family: "Hina Mincho", serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+    text-shadow: 0 0 8px black;
+}
+
+.related-section,
+.friends-section {
+    margin-top: 1.5rem;
+}
+
+.friends-section {
+    padding-top: 0.25rem;
+}
+
+.related-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.related-card h3 {
+    margin-bottom: 0.75rem;
+    font-family: "Hina Mincho", serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.related-description {
+    flex: 1;
+    margin-bottom: 1rem;
+    color: rgb(255 255 255 / 82%);
+    line-height: 1.7;
+}
+
 .person-card h2 {
     margin-bottom: 1rem;
     font-family: "Hina Mincho", serif;

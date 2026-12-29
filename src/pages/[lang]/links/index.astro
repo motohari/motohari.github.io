@@ -11,6 +11,16 @@ const t = getTranslations(lang);
 
 type PersonLink = { label: string; href: string };
 type Person = { name: string; links: PersonLink[] };
+type TranslatedLink = { title: string; description: string };
+
+const relatedLinks: (PersonLink & TranslatedLink)[] = [
+  {
+    title: t.links.related.items[0].title,
+    description: t.links.related.items[0].description,
+    label: 'Discord',
+    href: 'https://discord.gg/YTxkE9mjSE',
+  },
+];
 
 const friends: Person[] = [
   {
@@ -111,6 +121,49 @@ function getIconSlug(link: PersonLink) {
       <h1>{t.links.heading}</h1>
     </header>
 
+    {relatedLinks.length > 0 && (
+      <section class="related-section" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="links-section-heading">{t.links.related.heading}</h2>
+        <ul class="people-list related-list">
+          {relatedLinks.map(({ title, description, label, href }) => {
+            const link = { label, href };
+            const iconSlug = getIconSlug(link);
+            return (
+              <li>
+                <article class="person-card related-card">
+                  <h3>{title}</h3>
+                  <p class="related-description">{description}</p>
+                  <ul class="person-link-list">
+                    <li>
+                      <a href={href} target="_blank" rel="noopener noreferrer">
+                        {iconSlug ? (
+                          <img
+                            class="person-link-icon"
+                            src={`https://cdn.simpleicons.org/${iconSlug}/ffffff`}
+                            alt=""
+                            loading="lazy"
+                          />
+                        ) : (
+                          <svg class="person-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+                          </svg>
+                        )}
+                        <span class="person-link-label">{label}</span>
+                        <span class="person-link-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  </ul>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <section class="friends-section" aria-labelledby="friends-heading">
+      <h2 id="friends-heading" class="links-section-heading">{t.links.friendsHeading}</h2>
     {friends.length > 0 ? (
       <ul class="people-list">
         {friends.map(({ name, links }) => (
@@ -157,5 +210,6 @@ function getIconSlug(link: PersonLink) {
     ) : (
       <p class="people-empty">{t.links.empty}</p>
     )}
+    </section>
   </main>
 </BaseLayout>

@@ -64,8 +64,18 @@
   },
   "links": {
     "pageTitle": "Motohari's Room | Related Links",
-    "description": "Websites and social links from Motohari's friends and acquaintances.",
-    "heading": "Friends & Acquaintances",
+    "description": "Other related links, as well as websites and social profiles from Motohari's friends and acquaintances.",
+    "heading": "Related Links",
+    "friendsHeading": "Friends & Acquaintances",
+    "related": {
+      "heading": "Other Related Links",
+      "items": [
+        {
+          "title": "Croodenater Gathering",
+          "description": "An unofficial Discord server for questions and information sharing about the video editing software Croodenater Video, plugin development and distribution, sharing created works, and general video-production discussion."
+        }
+      ]
+    },
     "empty": "No people have been added yet.",
     "noLinks": "No links yet."
   },

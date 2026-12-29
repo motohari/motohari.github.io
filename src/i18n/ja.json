@@ -64,8 +64,18 @@
   },
   "links": {
     "pageTitle": "もとはりのお部屋 | 関連リンク",
-    "description": "もとはりの友達や知り合いのウェブサイト、SNSを紹介します。",
-    "heading": "友達・知り合い",
+    "description": "関連リンクや、友達・知り合いのウェブサイト、SNSを紹介します。",
+    "heading": "関連リンク",
+    "friendsHeading": "友達・知り合い",
+    "related": {
+      "heading": "その他の関連リンク",
+      "items": [
+        {
+          "title": "Croodenaterの集い",
+          "description": "動画編集ソフト「Croodenater Video」に関する質問や情報共有や、プラグインの開発・公開、制作した作品の共有、映像制作全般の雑談など、幅広い用途でご利用いただける非公式のDiscordサーバーです。"
+        }
+      ]
+    },
     "empty": "紹介する人はまだ登録されていません。",
     "noLinks": "リンクはまだありません。"
   },
